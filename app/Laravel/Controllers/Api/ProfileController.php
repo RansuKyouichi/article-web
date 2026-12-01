@@ -27,13 +27,26 @@ class ProfileController extends Controller
     public function show(PageRequest $request)
     {
         $user = auth($this->guard)->user();
+
+        if (!$user) {
+            $this->response['status'] = FALSE;
+            $this->response['status_code'] = "UNAUTHORIZED";
+            $this->response['msg'] = "Invalid/Expired token. Do refresh token.";
+            $this->response_code = 401;
+
+            goto callback;
+        }
+
         $this->response['status'] = TRUE;
         $this->response['status_code'] = "PROFILE_DETAIL";
         $this->response['msg'] = "Profile information";
-        $this->response['data'] = $this->transformer->transform($user, new UserTransformer,'item');
+        $this->response['data'] = $this->transformer->transform($user, new UserTransformer, 'item');
         $this->response_code = 200;
-        callback:
-        return response()->json($this->api_response($this->response), $this->response_code);
 
+        callback:
+        return response()->json(
+            $this->api_response($this->response),
+            $this->response_code
+        );
     }
 }

@@ -10,6 +10,7 @@ use App\Laravel\Models\User;
 use App\Laravel\Requests\Api\RegisterRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Traits\ResponseGenerator;
+use Illuminate\Support\Facades\Log;
 
 use App\Laravel\Transformers\{UserTransformer, TransformerManager};
 use Illuminate\Support\Facades\DB;
@@ -55,59 +56,51 @@ class AuthenticationController extends Controller
             $this->response['status_code'] = "REGISTERED";
             $this->response['msg'] = "Successfully registered.";
             $this->response_code = 201;
-        }catch(\Exception $e){
-            DB::rollback();
-            $this->response['status'] = FALSE;
-            $this->response['status_code'] = "SERVER_ERROR";
-            $this->response['msg'] = "Server Error: Code #{$e->getMessage()}";
-            $this->response_code = 500;
-        }
+            }catch (\Exception $e) {
+                DB::rollback();
+
+                Log::error("API_REGISTER_ERROR: " . $e->getMessage());
+
+                $this->response['status'] = FALSE;
+                $this->response['status_code'] = "SERVER_ERROR";
+                $this->response['msg'] = "An unexpected server error occurred.";
+                $this->response_code = 500;
+            }
 
         callback:
         return response()->json($this->api_response($this->response), $this->response_code);
     }
 
-    public function login(PageRequest $request){
-        $password  = $request->input('password');
-        $value =  strtolower($request->input('email'));
+    public function login(PageRequest $request)
+    {
+        $value = strtolower($request->input('email'));
+        $password = $request->input('password');
 
-        /* Replace else value to username if username exist */
-        $field = filter_var($value, FILTER_VALIDATE_EMAIL) ? 'email' : 'email';
-
-        $password  = $request->input('password');
-
-        if(!$token = auth($this->guard)->attempt([$field => $value,'password' => $password])){
+        if (!$token = auth($this->guard)->attempt([
+            'email' => $value,
+            'password' => $password
+        ])) {
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid account credentials.";
             $this->response_code = 401;
-            goto  callback;
+
+            goto callback;
         }
 
-        $user =  auth($this->guard)->user();
+        $user = auth($this->guard)->user();
 
         $this->response['status'] = TRUE;
         $this->response['status_code'] = "LOGIN_SUCCESS";
         $this->response['msg'] = "Hi {$user->first_name}!";
         $this->response['token'] = $token;
         $this->response['token_type'] = "Bearer";
-        $this->response['data'] = $this->transformer->transform($user, new UserTransformer,'item');
+        $this->response['data'] = $this->transformer->transform($user, new UserTransformer, 'item');
 
         $this->response_code = 200;
-        goto callback;
-
-        $this->response['status'] = FALSE;
-        $this->response['msg'] = "Invalid account credentials";
-
-        if($login_type == "phone"){
-            $this->response['status_code'] = "INVALID_PHONE_NUMBER";
-        }else{
-            $this->response['status_code'] = "INVALID_EMAIL";
-        }
-        $this->response_code = 412;
 
         callback:
-        return response()->json($this->api_response($this->response), $this->response_code);
+        return response()->json($this->api_response($this->response),$this->response_code);
     }
 
     public function check_login(PageRequest $request){

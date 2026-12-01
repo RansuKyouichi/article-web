@@ -1,4 +1,4 @@
-{{-- @extends('backoffice._layouts.main')
+@extends('backoffice._layouts.main')
 
 @section('page-styles')
     @include('backoffice._components.management-styles')
@@ -161,4 +161,4 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-@endsection --}}
+@endsection

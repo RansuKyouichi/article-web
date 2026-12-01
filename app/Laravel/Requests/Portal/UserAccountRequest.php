@@ -22,12 +22,6 @@ class UserAccountRequest extends RequestManager
             ],
         ];
 
-        if ($this->isMethod('POST')) {
-            $rules['password'] = 'required|string|min:8|confirmed';
-        } else {
-            $rules['password'] = 'nullable|string|min:8|confirmed';
-        }
-
         return $rules;
     }
 
@@ -40,9 +34,6 @@ class UserAccountRequest extends RequestManager
             'email.required' => 'Email Address is required.',
             'email.email' => 'Please enter a valid email address.',
             'email.unique' => 'This email address is already registered.',
-
-            'password.min' => 'Password must be at least 8 characters long.',
-            'password.confirmed' => 'Password confirmation does not match.',
         ];
     }
 }

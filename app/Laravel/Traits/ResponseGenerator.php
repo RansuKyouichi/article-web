@@ -75,9 +75,9 @@ trait ResponseGenerator
     public static function api_response($data){
         $meta = [
             'meta' => [
-                'copyright' => "Copyright © 2025 ".env("APP_NAME","Laravel 12"),
+                'copyright' => "Copyright © 2026 ".env("APP_NAME","Laravel 12"),
                 'authors' => [
-                    "RICHARD KENNEDY DOMINGO"
+                    "TIMOTHY LANCE T DELA CRUZ"
                 ],
                 'jsonapi' => [
                     'version' => env("APP_VERSION",0.1),

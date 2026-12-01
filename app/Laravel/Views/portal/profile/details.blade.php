@@ -18,10 +18,17 @@
             <p>View and manage your personal account information.</p>
         </div>
 
-        <a href="{{ route('portal.profile.edit') }}" class="profile-primary-btn">
-            <i class="bi bi-pencil-square"></i>
-            Edit Profile
-        </a>
+        <div class="profile-actions">
+            <a href="{{ route('portal.profile.edit') }}" class="profile-primary-btn">
+                <i class="bi bi-pencil-square"></i>
+                Edit Profile
+            </a>
+
+            <a href="{{ route('portal.profile.change_password') }}" class="profile-primary-btn">
+                <i class="bi bi-key"></i>
+                Change Password
+            </a>
+        </div>
     </div>
 
     <div class="row g-4">

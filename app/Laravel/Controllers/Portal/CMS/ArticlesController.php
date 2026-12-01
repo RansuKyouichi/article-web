@@ -9,6 +9,8 @@ use App\Laravel\Requests\PageRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use App\Laravel\Requests\Portal\ArticleRequest;
+
 class ArticlesController extends Controller
 {
     public function index(PageRequest $request)
@@ -30,14 +32,8 @@ class ArticlesController extends Controller
         return view('portal.cms.articles', $this->data);
     }
 
-    public function store(Request $request)
+    public function store(ArticleRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|min:2|max:255',
-            'description' => 'required|string|min:2',
-            'image' => 'required|image|mimes:jpeg,jpg,png|max:5000',
-        ]);
-
         DB::beginTransaction();
 
         try {
@@ -45,8 +41,8 @@ class ArticlesController extends Controller
 
             $article = new Article();
             $article->user_id = $user->id;
-            $article->name = $validated['name'];
-            $article->description = $validated['description'];
+            $article->name = $request->input('name');
+            $article->description = $request->input('description');
 
             if ($request->hasFile('image')) {
                 $image = ImageUploader::uploadAutoResize(
@@ -80,7 +76,7 @@ class ArticlesController extends Controller
         }
     }
 
-    public function edit(PageRequest $request, $id)
+    public function edit(Request $request, $id)
     {
         $user = auth('web')->user();
 
@@ -101,24 +97,18 @@ class ArticlesController extends Controller
         return view('portal.cms.articles', $this->data);
     }
 
-    public function update(Request $request, $id)
+    public function update(ArticleRequest $request, $id)
     {
         $user = auth('web')->user();
 
         $article = Article::where('user_id', $user->id)
             ->findOrFail($id);
 
-        $validated = $request->validate([
-            'name' => 'required|string|min:2|max:255',
-            'description' => 'required|string|min:2',
-            'image' => 'nullable|image|mimes:jpeg,jpg,png|max:5000',
-        ]);
-
         DB::beginTransaction();
 
         try {
-            $article->name = $validated['name'];
-            $article->description = $validated['description'];
+            $article->name = $request->input('name');
+            $article->description = $request->input('description');
 
             if ($request->hasFile('image')) {
                 $image = ImageUploader::uploadAutoResize(
@@ -152,7 +142,7 @@ class ArticlesController extends Controller
         }
     }
 
-    public function destroy(Request $request, $id)
+    public function destroy(PageRequest $request, $id)
     {
         $user = auth('web')->user();
 
@@ -167,7 +157,7 @@ class ArticlesController extends Controller
             ->with('notification-msg', 'Article moved to deleted articles.');
     }
 
-    public function restore(Request $request, $id)
+    public function restore(PageRequest $request, $id)
     {
         $user = auth('web')->user();
 
@@ -182,6 +172,7 @@ class ArticlesController extends Controller
             ->with('notification-status', 'success')
             ->with('notification-msg', 'Article successfully restored.');
     }
+    
 
     // public function toggleFeatured(PageRequest $request, $id)
     // {

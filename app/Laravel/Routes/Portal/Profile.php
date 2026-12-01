@@ -21,4 +21,14 @@ Route::group([
         'uses' => 'ProfileController@update'
     ]);
 
+    Route::get('change-password', [
+        'as' => 'change_password',
+        'uses' => 'ProfileController@change_password'
+    ]);
+
+    Route::put('password', [
+        'as' => 'password.update',
+        'uses' => 'ProfileController@update_password'
+    ]);
+
 });

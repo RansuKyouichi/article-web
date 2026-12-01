@@ -149,7 +149,7 @@
 
                 </div>
 
-                <div class="profile-card mb-4">
+                {{-- <div class="profile-card mb-4">
 
                     <div class="profile-card-heading">
                         <div>
@@ -218,7 +218,7 @@
 
                     </div>
 
-                </div>
+                </div> --}}
 
                 <div class="profile-form-actions">
 

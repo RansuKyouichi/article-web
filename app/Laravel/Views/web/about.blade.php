@@ -176,10 +176,6 @@
     background-color: var(--background-color);
 }
 
-.about-hero-content {
-    max-width: 850px;
-}
-
 .about-hero h1 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(3rem, 6vw, 5rem);
@@ -189,7 +185,6 @@
 }
 
 .about-hero-description {
-    max-width: 650px;
     color: var(--muted-color);
     font-size: 1.05rem;
     line-height: 1.9;

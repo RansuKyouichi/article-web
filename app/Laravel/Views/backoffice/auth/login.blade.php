@@ -88,14 +88,14 @@
 
         </form>
 
-        <div class="text-center mt-4">
+        {{-- <div class="text-center mt-4">
             <p class="login-subtitle small mb-0">
                 Don't have an account?
                 <a href="{{ route('backoffice.auth.register') }}" class="login-link">
                     Create account
                 </a>
             </p>
-        </div>
+        </div> --}}
 
     </div>
 </div>

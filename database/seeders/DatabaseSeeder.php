@@ -2,23 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Laravel\Models\User;
+use App\Laravel\Models\Admin;
 use Illuminate\Database\Seeder;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Admin::firstOrCreate(
+            ['email' => 'admin@ams.test'],
+            [
+                'first_name' => 'System',
+                'last_name' => 'Administrator',
+                'password' => 'Admin@12345',
+            ]
+        );
     }
 }
