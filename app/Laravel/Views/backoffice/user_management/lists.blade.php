@@ -15,10 +15,10 @@
             <p>Manage registered users and their account information.</p>
         </div>
 
-        {{-- <a href="{{ route('backoffice.users.create') }}" class="management-btn-primary">
+        <a href="{{ route('backoffice.users.create') }}" class="management-btn-primary">
             <i class="bi bi-plus-lg me-1"></i>
             Create User
-        </a> --}}
+        </a>
     </div>
 
     <div class="management-card">

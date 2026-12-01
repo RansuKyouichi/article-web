@@ -56,9 +56,33 @@
                     <span>User Accounts</span>
                 </a>
 
-                <a href="{{ route('backoffice.admins.lists') }}" class="sidebar-link {{ request()->routeIs('backoffice.admins.lists') ? 'active' : '' }}">
+                {{-- <a href="{{ route('backoffice.admins.lists') }}" class="sidebar-link {{ request()->routeIs('backoffice.admins.lists') ? 'active' : '' }}">
                     <i class="bi bi-person-badge-fill"></i>
                     <span>Admin Accounts</span>
+                </a> --}}
+            </div>
+
+            <div class="sidebar-group">
+                <p class="sidebar-label">CONTENT MANAGEMENT</p>
+
+                <a href="{{ route('backoffice.cms.home') }}" class="sidebar-link {{ request()->routeIs('backoffice.cms.home') ? 'active' : '' }}">
+                    <i class="bi bi-house"></i>
+                    <span>Home Page</span>
+                </a>
+
+                <a href="{{ route('backoffice.cms.about') }}" class="sidebar-link {{ request()->routeIs('backoffice.cms.about') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>About Page</span>
+                </a>
+
+                <a href="{{ route('backoffice.cms.contact') }}" class="sidebar-link {{ request()->routeIs('backoffice.cms.contact') ? 'active' : '' }}">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contact Page</span>
+                </a>
+
+                <a href="{{ route('backoffice.cms.articles') }}" class="sidebar-link {{ request()->routeIs('backoffice.cms.articles') ? 'active' : '' }}">
+                    <i class="bi bi-newspaper"></i>
+                    <span>Articles</span>
                 </a>
             </div>
 

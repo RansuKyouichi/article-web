@@ -49,7 +49,7 @@
 
             <div class="row g-3">
 
-                <div class="col-12 col-md-6">
+                {{-- <div class="col-12 col-md-6">
                     <a href="{{ route('backoffice.admins.lists') }}"
                     class="dashboard-management-card">
 
@@ -70,7 +70,7 @@
                         </div>
 
                     </a>
-                </div>
+                </div> --}}
 
                 <div class="col-12 col-md-6">
                     <a href="{{ route('backoffice.users.lists') }}"
@@ -334,8 +334,6 @@
         font-size: 0.8rem;
         font-weight: 650;
     }
-
- 
 
     @media (max-width: 767px) {
         .dashboard-container {
