@@ -4,6 +4,7 @@ namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Backoffice\AdminAccountRequest;
+use App\Laravel\Requests\Backoffice\ChangePasswordRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -44,11 +45,11 @@ class ProfileController extends Controller
             $user->last_name = strtoupper($request->input('last_name'));
             $user->email = strtolower($request->input('email'));
 
-            if ($request->filled('password')) {
-                $user->password = Hash::make(
-                    $request->input('password')
-                );
-            }
+            // if ($request->filled('password')) {
+            //     $user->password = Hash::make(
+            //         $request->input('password')
+            //     );
+            // }
 
             $user->save();
 
@@ -69,6 +70,37 @@ class ProfileController extends Controller
             session()->flash('notification-msg', 'Unable to update account. Please try again.');
 
             return redirect()->back()->withInput();
+        }
+    }
+
+    public function change_password(PageRequest $request)
+    {
+        $this->data['page_title'] = 'Change Password | AMS User Portal';
+
+        return view('backoffice.profile.change-password', $this->data);
+    }
+
+    public function update_password(ChangePasswordRequest $request)
+    {
+        try {
+            $user = auth('admin')->user();
+
+            $user->password = Hash::make($request->input('password'));
+            $user->save();
+
+            session()->flash('notification-status', 'success');
+            session()->flash('notification-msg', 'Password changed successfully.');
+
+            return redirect()->route('backoffice.profile.details');
+
+        } catch (\Throwable $e) {
+
+            report($e);
+
+            session()->flash('notification-status', 'failed');
+            session()->flash('notification-msg', 'Unable to change password. Please try again.');
+
+            return redirect()->back();
         }
     }
 }

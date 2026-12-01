@@ -14,9 +14,16 @@ class CustomValidator extends Validator {
      * rule name: current_password
      *
      */
-    public function validateCurrentPassword($attribute, $value, $parameters){
-        $user = auth('api')->user();
-        return Hash::check($value,$user->password) ? TRUE : FALSE;
+    public function validateCurrentPassword($attribute, $value, $parameters)
+    {
+        $guard = $parameters[0] ?? 'api';
+        $user = auth($guard)->user();
+
+        if (!$user) {
+            return FALSE;
+        }
+
+        return Hash::check($value, $user->password);
     }
 
     /**

@@ -36,6 +36,15 @@ class ArticleController extends Controller
         $per_page = $request->input('per_page',10);
         $auth = $request->user($this->guard);
 
+        if (!$auth) {
+            $this->response['status'] = FALSE;
+            $this->response['status_code'] = "UNAUTHORIZED";
+            $this->response['msg'] = "Invalid/Expired token. Do refresh token.";
+            $this->response_code = 401;
+
+            goto callback;
+        }
+
         $articles = Article::where("user_id", $auth->id)
             ->orderBy('updated_at',"DESC")
             ->paginate($per_page);
@@ -53,6 +62,15 @@ class ArticleController extends Controller
 
     public function show(PageRequest $request, $id = null){
         $auth = $request->user($this->guard);
+
+        if (!$auth) {
+            $this->response['status'] = FALSE;
+            $this->response['status_code'] = "UNAUTHORIZED";
+            $this->response['msg'] = "Invalid/Expired token. Do refresh token.";
+            $this->response_code = 401;
+
+            goto callback;
+        }
 
         $article = Article::where('user_id', $auth->id)->find($id);
 
@@ -103,14 +121,14 @@ class ArticleController extends Controller
             $this->response['status_code'] = "ARTICLE_CREATED";
             $this->response['msg'] = "Article was successfully created.";
             $this->response_code = 201;
-        }catch(\Exception $e){
+        }catch (\Exception $e) {
             DB::rollback();
 
-            Log::info("ERROR: ", array($e));
+            Log::error("ARTICLE_CREATE_ERROR: " . $e->getMessage());
 
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "SERVER_ERROR";
-            $this->response['msg'] = "Server Error: Code #{$e->getMessage()}";
+            $this->response['msg'] = "An unexpected server error occurred.";
             $this->response_code = 500;
         }
 

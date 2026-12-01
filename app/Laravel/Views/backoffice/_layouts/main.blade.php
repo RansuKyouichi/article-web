@@ -13,7 +13,7 @@
     @if(request()->routeIs(
         'backoffice.auth.login',
         'backoffice.auth.register',
-        'backoffice.auth.forgotPassword'
+        'backoffice.auth.forgot_password'
     ))
 
         <main>

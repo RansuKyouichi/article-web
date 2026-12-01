@@ -46,87 +46,100 @@
 
 
             <div class="col-lg-6">
-                <div class="hero-image-wrapper">
+                @if(isset($articles[0]))
+                    <div class="hero-image-wrapper">
+                        <img
+                            src="{{ $articles[0]['image'] }}"
+                            alt="Featured article"
+                            class="img-fluid hero-image"
+                        >
 
-                    <img
-                        src="{{ $articles[0]['image'] }}"
-                        alt="Featured article"
-                        class="img-fluid hero-image"
-                    >
+                        <div class="hero-image-caption">
+                            <span>
+                                {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
+                            </span>
 
-                    <div class="hero-image-caption">
-                        <span>{!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}</span>
-                        <h5>
-                            {{ $articles[0]['title'] }}
-                        </h5>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="featured-section section-padding">
-    <div class="container">
-
-        <div class="section-header mb-4">
-            <div>
-                <span class="section-label">
-                    {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
-                </span>
-                <h2 class="editorial-heading section-title mt-2">
-                    {!! ($home_settings['featured']['title'] ?? '') ?: $default['featured']['title'] !!}
-                </h2>
-            </div>
-        </div>
-
-        <div class="featured-card">
-            <div class="row g-0 align-items-center">
-
-                <div class="col-lg-6">
-                    <img
-                        src="{{ $articles[0]['image'] }}"
-                        alt="{{ $articles[0]['title'] }}"
-                        class="featured-card-image"
-                    >
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="featured-card-content">
-
-                        <span class="article-category">
-                            {{ $articles[0]['category'] }}
-                        </span>
-
-                        <h3 class="editorial-heading featured-title mt-3">
-                            {{ $articles[0]['title'] }}
-                        </h3>
-
-                        <p class="article-excerpt mt-3">
-                            {{ $articles[0]['excerpt'] }}
-                        </p>
-
-                        <div class="article-meta mt-4">
-                            By {{ $articles[0]['author'] }}
-                            <span class="mx-2">·</span>
-                            {{ $articles[0]['date'] }}
+                            <h5>
+                                {{ $articles[0]['title'] }}
+                            </h5>
                         </div>
-
-                        <a href="{{ route('web.article', ['id' => $articles[0]['id']]) }}"
-                           class="read-more-link mt-4 d-inline-block">
-                            Read Full Story &rarr;
-                        </a>
-
                     </div>
-                </div>
-
+                @else
+                    <div class="hero-image-wrapper d-flex align-items-center justify-content-center bg-light">
+                        <div class="text-center p-4">
+                            <h4>No Articles Yet</h4>
+                            <p class="mb-0">Check back soon for our latest stories.</p>
+                        </div>
+                    </div>
+                @endif
             </div>
-        </div>
 
+        </div>
     </div>
 </section>
+
+@if(isset($articles[0]))
+    <section class="featured-section section-padding">
+
+        <div class="container">
+
+            <div class="section-header mb-4">
+                <div>
+                    <span class="section-label">
+                        {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
+                    </span>
+                    <h2 class="editorial-heading section-title mt-2">
+                        {!! ($home_settings['featured']['title'] ?? '') ?: $default['featured']['title'] !!}
+                    </h2>
+                </div>
+            </div>
+
+            <div class="featured-card">
+                <div class="row g-0 align-items-center">
+
+                    <div class="col-lg-6">
+                        <img
+                            src="{{ $articles[0]['image'] }}"
+                            alt="{{ $articles[0]['title'] }}"
+                            class="featured-card-image"
+                        >
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="featured-card-content">
+
+                            <span class="article-category">
+                                {{ $articles[0]['category'] }}
+                            </span>
+
+                            <h3 class="editorial-heading featured-title mt-3">
+                                {{ $articles[0]['title'] }}
+                            </h3>
+
+                            <p class="article-excerpt mt-3">
+                                {{ $articles[0]['excerpt'] }}
+                            </p>
+
+                            <div class="article-meta mt-4">
+                                By {{ $articles[0]['author'] }}
+                                <span class="mx-2">·</span>
+                                {{ $articles[0]['date'] }}
+                            </div>
+
+                            <a href="{{ route('web.article', ['id' => $articles[0]['id']]) }}"
+                            class="read-more-link mt-4 d-inline-block">
+                                Read Full Story &rarr;
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+@endif
 
 <section class="latest-section section-padding">
     <div class="container">
@@ -157,7 +170,7 @@
 
         <div class="row g-4">
 
-            @foreach(array_slice($articles, 0, 3) as $article) 
+            @forelse(array_slice($articles, 0, 3) as $article) 
 
                 <div class="col-md-6 col-lg-4">
 
@@ -206,7 +219,14 @@
 
                 </div>
 
-            @endforeach
+                @empty
+                    <div class="col-12">
+                        <p class="text-center py-4">
+                            No articles available yet. Check back soon!
+                        </p>
+                    </div>
+
+            @endforelse
 
         </div>
 

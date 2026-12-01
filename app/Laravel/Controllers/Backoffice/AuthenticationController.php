@@ -31,7 +31,7 @@ class AuthenticationController extends Controller
 
     public function forgot_password(PageRequest $request){
         $this->data['page_title'] = 'Forgot-Password | AMS';
-        return view('backoffice.auth.forgot_password', $this->data);
+        return view('backoffice.auth.forgot-password', $this->data);
     }
 
     public function store(RegisterRequest $request){

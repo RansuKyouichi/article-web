@@ -142,9 +142,9 @@
                                 <div class="col-md-6">
                                     <h5 class="mb-2">{{ $article->name }}</h5>
 
-                                    <div class="mb-2">
+                                    {{-- <div class="mb-2">
                                         <p>{!! $article->description !!}</p>
-                                    </div>
+                                    </div> --}}
 
                                     <p class="text-muted small mb-2">
                                         Created: {{ $article->created_at?->format('M d, Y') }}
