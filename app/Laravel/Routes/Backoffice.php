@@ -32,9 +32,11 @@ Route::group([
 
         include_once app_path('Laravel/Routes/Backoffice/Profile.php');
 
-        include_once app_path('Laravel/Routes/Backoffice/Admins.php');
+        // include_once app_path('Laravel/Routes/Backoffice/Admins.php');
 
         include_once app_path('Laravel/Routes/Backoffice/Users.php');
+
+        include_once app_path('Laravel/Routes/Backoffice/CMS.php');
 
 
         Route::post('logout', [
