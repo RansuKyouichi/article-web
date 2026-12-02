@@ -3,7 +3,7 @@
 namespace App\Laravel\Controllers\Backoffice;
 
 use App\Laravel\Requests\PageRequest;
-use App\Laravel\Requests\Backoffice\AdminAccountRequest;
+use App\Laravel\Requests\Backoffice\ProfileRequest;
 use App\Laravel\Requests\Backoffice\ChangePasswordRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -33,7 +33,7 @@ class ProfileController extends Controller
         return view('backoffice.profile.edit', $this->data);
     }
 
-    public function update(AdminAccountRequest $request)
+    public function update(ProfileRequest $request)
     {
         DB::beginTransaction();
 

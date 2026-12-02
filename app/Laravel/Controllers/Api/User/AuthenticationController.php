@@ -12,7 +12,7 @@ use App\Laravel\Transformers\TransformerManager;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class AuthController extends Controller
+class AuthenticationController extends Controller
 {
     use ResponseGenerator;
 
@@ -59,11 +59,7 @@ class AuthController extends Controller
         } catch (\Throwable $e) {
             DB::rollBack();
 
-            Log::error('USER_API_REGISTER_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("USER_API_REGISTER_ERROR: ". $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -108,11 +104,7 @@ class AuthController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('USER_API_LOGIN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("USER_API_LOGIN_ERROR: " . $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -150,11 +142,7 @@ class AuthController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('USER_API_CHECK_LOGIN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("USER_API_CHECK_LOGIN_ERROR: ". $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -195,11 +183,7 @@ class AuthController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('USER_API_REFRESH_TOKEN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("USER_API_REFRESH_TOKEN_ERROR: ". $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -237,11 +221,7 @@ class AuthController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('USER_API_LOGOUT_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("USER_API_LOGOUT_ERROR: " . $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';

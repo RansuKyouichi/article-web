@@ -13,6 +13,17 @@ Route::group(['as' => "api.",
 
     include_once app_path('Laravel/Routes/Api/AdminAuth.php');
 
+    Route::group([
+        'prefix' => "admin",
+        'as' => 'admin.',
+        'namespace' => 'Admin',
+        'middleware' => ['api.auth:api_admin'],
+    ], function () {
+        include_once app_path('Laravel/Routes/Api/Admin.php');
+
+        include_once app_path('Laravel/Routes/Api/Users.php');
+    });
+
     Route::group(['middleware' => "api.auth"],function(){
         Route::group(['prefix' => "profile",'as' => 'profile.'],function(){
             Route::post('info','ProfileController@show')->name('info');

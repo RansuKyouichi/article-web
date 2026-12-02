@@ -62,11 +62,7 @@ class AuthenticationController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('ADMIN_API_LOGIN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("ADMIN_API_LOGIN_ERROR: " . $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -104,11 +100,7 @@ class AuthenticationController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('ADMIN_API_CHECK_LOGIN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("ADMIN_API_CHECK_LOGIN_ERROR: ". $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -149,11 +141,7 @@ class AuthenticationController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('ADMIN_API_REFRESH_TOKEN_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("ADMIN_API_REFRESH_TOKEN_ERROR: " . $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
@@ -191,11 +179,7 @@ class AuthenticationController extends Controller
             }
 
         } catch (\Throwable $e) {
-            Log::error('ADMIN_API_LOGOUT_ERROR', [
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine(),
-            ]);
+            Log::error("ADMIN_API_LOGOUT_ERROR: " . $e->getMessage());
 
             $this->response['status'] = false;
             $this->response['status_code'] = 'SERVER_ERROR';
