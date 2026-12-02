@@ -4,7 +4,7 @@ namespace App\Laravel\Controllers\Portal;
 
 use App\Laravel\Models\User;
 use App\Laravel\Requests\PageRequest;
-use App\Laravel\Requests\Portal\UserAccountRequest;
+use App\Laravel\Requests\Portal\ProfileRequest;
 use App\Laravel\Requests\Portal\ChangePasswordRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +32,7 @@ class ProfileController extends Controller
         return view('portal.profile.edit', $this->data);
     }
 
-    public function update(UserAccountRequest $request)
+    public function update(ProfileRequest $request)
     {
         DB::beginTransaction();
 
