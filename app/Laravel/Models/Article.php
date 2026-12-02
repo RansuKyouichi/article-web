@@ -51,6 +51,7 @@ class Article extends Model{
     protected $casts = [
         'is_featured' => 'boolean',
         'is_editor_pick' => 'boolean',
+        'is_active' => 'boolean',
     ];
 
 

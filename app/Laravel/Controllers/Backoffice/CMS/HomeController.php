@@ -25,7 +25,7 @@ class HomeController extends Controller{
     {
         $this->data['page_title'] = 'CMS Home | AMS Admin Portal';
 
-        $user = auth('admin')->user();
+        $admin = auth('admin')->user();
 
         $defaults = [   
             'hero' => [
@@ -56,7 +56,7 @@ class HomeController extends Controller{
             ],
         ];
 
-        $page = $user->cms()->firstOrNew([
+        $page = $admin->cms()->firstOrNew([
             'code' => 'home'
         ]);
 
@@ -79,9 +79,9 @@ class HomeController extends Controller{
         DB::beginTransaction();
 
         try {
-            $user = auth('admin')->user();
+            $admin = auth('admin')->user();
 
-            $cms = $user->cms()->firstOrNew(['code' => 'home']);
+            $cms = $admin->cms()->firstOrNew(['code' => 'home']);
 
             $cms->title = 'Home Page';
             $cms->content = $request->input('content');

@@ -26,34 +26,25 @@ Route::group([
         'uses' => 'CMS\AboutController@store'
     ]);
 
+
     Route::get('articles', [
         'as' => 'articles',
         'uses' => 'CMS\ArticlesController@index'
     ]);
 
-    Route::post('articles', [
-        'as' => 'articles.store',
-        'uses' => 'CMS\ArticlesController@store'
+    Route::post('articles/{id}/toggle-active', [
+        'as' => 'articles.toggle-active',
+        'uses' => 'CMS\ArticlesController@toggleActive'
     ]);
 
-    Route::get('articles/edit/{id}', [
-        'as' => 'articles.edit',
-        'uses' => 'CMS\ArticlesController@edit'
+    Route::post('articles/{id}/toggle-featured', [
+        'as' => 'articles.toggle-featured',
+        'uses' => 'CMS\ArticlesController@toggleFeatured'
     ]);
 
-    Route::post('articles/edit/{id}', [
-        'as' => 'articles.update',
-        'uses' => 'CMS\ArticlesController@update'
-    ]);
-
-    Route::post('articles/delete/{id}', [
-        'as' => 'articles.destroy',
-        'uses' => 'CMS\ArticlesController@destroy'
-    ]);
-
-    Route::post('articles/restore/{id}', [
-        'as' => 'articles.restore',
-        'uses' => 'CMS\ArticlesController@restore'
+    Route::post('articles/{id}/toggle-editor-pick', [
+        'as' => 'articles.toggle-editor-pick',
+        'uses' => 'CMS\ArticlesController@toggleEditorPick'
     ]);
 
     Route::get('contact', [
@@ -65,15 +56,5 @@ Route::group([
         'as' => 'contact.store',
         'uses' => 'CMS\ContactController@store'
     ]);
-
-    // Route::post('articles/featured/{id}', [
-    //     'as' => 'articles.featured',
-    //     'uses' => 'CMS\ArticlesController@toggleFeatured'
-    // ]);
-
-    // Route::post('articles/editor-pick/{id}', [
-    //     'as' => 'articles.editor-pick',
-    //     'uses' => 'CMS\ArticlesController@toggleEditorPick'
-    // ]);
 
 });
