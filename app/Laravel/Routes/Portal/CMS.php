@@ -6,25 +6,25 @@ Route::group([
     'as' => 'cms.',
 ], function () {
 
-    Route::get('home', [
-        'as' => 'home',
-        'uses' => 'CMS\HomeController@index'
-    ]);
+    // Route::get('home', [
+    //     'as' => 'home',
+    //     'uses' => 'CMS\HomeController@index'
+    // ]);
 
-    Route::post('home', [
-        'as' => 'store',
-        'uses' => 'CMS\HomeController@store'
-    ]);
+    // Route::post('home', [
+    //     'as' => 'store',
+    //     'uses' => 'CMS\HomeController@store'
+    // ]);
 
-    Route::get('about', [
-        'as' => 'about',
-        'uses' => 'CMS\AboutController@index'
-    ]);
+    // Route::get('about', [
+    //     'as' => 'about',
+    //     'uses' => 'CMS\AboutController@index'
+    // ]);
 
-    Route::post('about', [
-        'as' => 'store',
-        'uses' => 'CMS\AboutController@store'
-    ]);
+    // Route::post('about', [
+    //     'as' => 'store',
+    //     'uses' => 'CMS\AboutController@store'
+    // ]);
 
     Route::get('articles', [
         'as' => 'articles',
@@ -56,15 +56,15 @@ Route::group([
         'uses' => 'CMS\ArticlesController@restore'
     ]);
 
-    Route::get('contact', [
-        'as' => 'contact',
-        'uses' => 'CMS\ContactController@index'
-    ]);
+    // Route::get('contact', [
+    //     'as' => 'contact',
+    //     'uses' => 'CMS\ContactController@index'
+    // ]);
 
-    Route::post('contact', [
-        'as' => 'contact.store',
-        'uses' => 'CMS\ContactController@store'
-    ]);
+    // Route::post('contact', [
+    //     'as' => 'contact.store',
+    //     'uses' => 'CMS\ContactController@store'
+    // ]);
 
     // Route::post('articles/featured/{id}', [
     //     'as' => 'articles.featured',

@@ -48,6 +48,11 @@ return [
             'driver' => 'jwt',
             'provider' => 'users',
         ],
+
+        'api_admin' => [
+            'driver' => 'jwt',
+            'provider' => 'admins',
+        ],
     ],
 
 

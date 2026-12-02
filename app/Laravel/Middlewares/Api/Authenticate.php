@@ -37,7 +37,21 @@ class Authenticate extends BaseMiddleware
             return $this->respond('jwt.invalid', 'token_invalid', $e->getStatusCode(), [$e]);
         } catch (TokenBlacklistedException $e) {
             return $this->respond('jwt.expired', 'token_invalid', $e->getStatusCode(), [$e]);
-        }
+        }//catch (\Throwable $e) {
+        // \Illuminate\Support\Facades\Log::error('API_AUTHENTICATION_ERROR', [
+        //     'guard' => $guard,
+        //     'message' => $e->getMessage(),
+        //     'file' => $e->getFile(),
+        //     'line' => $e->getLine(),
+        // ]);
+
+        // return response()->json(
+        //     $this->api_response([
+        //         'msg' => 'An unexpected authentication error occurred.',
+        //         'status' => false,
+        //         'status_code' => 'AUTHENTICATION_ERROR',
+        //     ]), 500);
+        // }
 
         if (! $user) {
             return $this->respond('jwt.user_not_found', 'user_not_found', 404);

@@ -9,27 +9,16 @@ Route::group(['as' => "api.",
 ],function() {
     Route::get('/','SettingController@health')->name('health');
 
-    Route::group(['prefix' => "auth",'as' => 'auth.'],function(){
-        Route::post('register','AuthenticationController@register')->name('register');
-        Route::post('login','AuthenticationController@login')->name('login');
-        Route::post('logout','AuthenticationController@logout')->name('logout')->middleware(["api.auth"]);
-        Route::post('refresh-token','AuthenticationController@refresh_token')->name('refresh_token')->middleware(["api.auth"]);
-        Route::post('check-login','AuthenticationController@check_login')->name('check_login')->middleware(["api.auth"]);
-    });
+    include_once app_path('Laravel/Routes/Api/Auth.php');
+
+    include_once app_path('Laravel/Routes/Api/AdminAuth.php');
 
     Route::group(['middleware' => "api.auth"],function(){
         Route::group(['prefix' => "profile",'as' => 'profile.'],function(){
             Route::post('info','ProfileController@show')->name('info');
         });
 
-        Route::group(['prefix' => "articles",'as' => 'article.'],function(){
-            Route::post('/',['as' => 'index', 'uses' => 'ArticleController@index']);
-            Route::post('info/{id?}', ['as' => 'info', 'uses' => 'ArticleController@show']);//->middleware(["api.exist:article", "api.exist:own_article"]);
-            Route::post('create',['as' => 'create','uses' => 'ArticleController@store']);
-            Route::post('edit/{id?}',['as' => 'edit', 'uses' => 'ArticleController@update']);//->middleware(["api.exist:article", "api.exist:own_article"]);
-            Route::post('delete/{id?}',['as' => 'delete',  'uses' => 'ArticleController@destroy']);//->middleware(["api.exist:article", "api.exist:own_article"]);
-            Route::post('restore/{id?}',['as' => 'restore',  'uses' => 'ArticleController@restore']);
-        });
+        include_once app_path('Laravel/Routes/Api/Articles.php');
     });
 
 });

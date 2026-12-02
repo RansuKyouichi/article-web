@@ -22,8 +22,8 @@ class ContactController extends Controller{
     }
 
     public function index(PageRequest $request){
-        $user = auth('admin')->user();
-        $this->data['page'] = $user->cms()->firstOrNew(['code' => 'contact']);
+        $admin = auth('admin')->user();
+        $this->data['page'] = $admin->cms()->firstOrNew(['code' => 'contact']);
 
         $this->data['page_title'] = 'CMS Contact | AMS Admin Portal';
         return view('backoffice.cms.contact', $this->data);
@@ -34,9 +34,9 @@ class ContactController extends Controller{
         DB::beginTransaction();
 
         try {
-            $user = auth('admin')->user();
+            $admin = auth('admin')->user();
 
-            $cms = $user->cms()->firstOrNew(['code' => 'contact']);
+            $cms = $admin->cms()->firstOrNew(['code' => 'contact']);
 
             $cms->title = $request->input('title');
             $cms->content = $request->input('content');

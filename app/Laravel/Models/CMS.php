@@ -10,6 +10,7 @@ class CMS extends Model
 
     protected $fillable = [
         'user_id',
+        'admin_id',
         'code',
         'title',
         'content',
@@ -18,5 +19,10 @@ class CMS extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function admin()
+    {
+        return $this->belongsTo(Admin::class);
     }
 }

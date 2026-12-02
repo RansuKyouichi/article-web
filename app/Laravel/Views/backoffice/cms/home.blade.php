@@ -1,5 +1,5 @@
 
-@extends('portal._layouts.main')
+@extends('backoffice._layouts.main')
 
 @section('contents')
 

@@ -25,7 +25,7 @@ class AboutController extends Controller{
     {
         $this->data['page_title'] = 'CMS About | AMS Admin Portal';
 
-        $user = auth('admin')->user();
+        $admin = auth('admin')->user();
 
         $default = [
             'hero' => [
@@ -77,7 +77,7 @@ class AboutController extends Controller{
         ];
 
 
-        $page = $user->cms()->firstOrNew([
+        $page = $admin->cms()->firstOrNew([
             'code' => 'about',
         ]);
 
@@ -92,7 +92,7 @@ class AboutController extends Controller{
             is_array($savedContent) ? $savedContent : []
         );
 
-        return view('portal.cms.about', $this->data);
+        return view('backoffice.cms.about', $this->data);
     }
 
     public function store(CMSRequest $request)
@@ -100,9 +100,9 @@ class AboutController extends Controller{
         DB::beginTransaction();
 
         try {
-            $user = auth('admin')->user();
+            $admin = auth('admin')->user();
 
-            $cms = $user->cms()->firstOrNew([
+            $cms = $admin->cms()->firstOrNew([
                 'code' => 'about',
             ]);
 

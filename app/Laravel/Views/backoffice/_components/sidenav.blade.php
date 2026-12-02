@@ -56,10 +56,10 @@
                     <span>User Accounts</span>
                 </a>
 
-                {{-- <a href="{{ route('backoffice.admins.lists') }}" class="sidebar-link {{ request()->routeIs('backoffice.admins.lists') ? 'active' : '' }}">
+                <a href="{{ route('backoffice.admins.lists') }}" class="sidebar-link {{ request()->routeIs('backoffice.admins.lists') ? 'active' : '' }}">
                     <i class="bi bi-person-badge-fill"></i>
                     <span>Admin Accounts</span>
-                </a> --}}
+                </a>
             </div>
 
             <div class="sidebar-group">
