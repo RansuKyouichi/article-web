@@ -54,7 +54,7 @@
                 </li>
 
 
-                @guest
+                {{-- @guest
                     <li class="nav-item">
                         <a href="{{ route('portal.auth.register') }}"
                         class="btn btn-accent nav-cta">
@@ -76,7 +76,7 @@
                             User Portal
                         </a>
                     </li>
-                @endauth
+                @endauth --}}
 
             </ul>
         </div>
