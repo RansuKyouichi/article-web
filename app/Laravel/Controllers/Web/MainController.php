@@ -5,6 +5,7 @@ namespace App\Laravel\Controllers\Web;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Models\Article;
 use Illuminate\Support\Str;
+use App\Laravel\Models\CMS;
 
 class MainController extends Controller{
     public function __construct()
@@ -15,7 +16,12 @@ class MainController extends Controller{
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = 'Home | AMS';
-        $this->data['articles'] = $this->getArticles();
+
+        $this->data['featured_articles'] = $this->getArticles('is_featured', 5);
+
+        $this->data['editor_choice_articles'] = $this->getArticles('is_editor_pick', 3);
+
+        $this->data['articles'] = $this->getArticles(null, 6);
 
         $default = [
             'hero' => [
@@ -53,9 +59,7 @@ class MainController extends Controller{
 
         $user = auth('web')->user();
 
-        $cms_home = $user
-            ? $user->cms()->where('code', 'home')->first()
-            : null;
+        $cms_home = CMS::where('code', 'home')->first();
 
         $this->data['home_settings'] = $cms_home && $cms_home->content
             ? json_decode($cms_home->content, true)
@@ -143,10 +147,9 @@ class MainController extends Controller{
     }
 
 
-
     public function article(PageRequest $request, $id)
     {
-        $article = Article::find($id);
+        $article = Article::where('is_active', true)->find($id);
 
         if (!$article) {
             abort(404);
@@ -169,25 +172,31 @@ class MainController extends Controller{
         return view('web.article', $this->data);
     }
 
-
     public function contact(PageRequest $request){
         $this->data['page_title'] = 'Contact Page | AMS';
         return view('web.contact', $this->data);
     }
 
 
-    public function getArticles()
+    public function getArticles($flag = null, $limit = null)
     {
-        $user = auth('web')->user();
-
         $articles = Article::query()
-            ->when($user, function ($query) use ($user) {
-                $query->where('user_id', $user->id);
+            ->where('is_active', true)
+
+            ->when($flag, function ($query) use ($flag) {
+                $query->where($flag, true);
             })
+
             ->latest()
+
+            ->when($limit, function ($query) use ($limit) {
+                $query->limit($limit);
+            })
+
             ->get();
 
         return $articles->map(function ($article) {
+
             return [
                 'id' => $article->id,
                 'category' => 'Article',
@@ -195,13 +204,16 @@ class MainController extends Controller{
                 'excerpt' => Str::limit(strip_tags($article->description), 150),
                 'author' => 'AMS',
                 'date' => $article->created_at?->format('F d, Y'),
+
                 'image' => $article->filename
-                    ? rtrim($article->directory, '/') . '/thumbnails/' . $article->filename
+                    ? rtrim($article->directory, '/') . '/resized/' . $article->filename
                     : asset('assets/img/books-library.jpg'),
+
                 'description' => $article->description,
-                // 'is_featured' => (bool) $article->is_featured,
-                // 'is_editor_pick' => (bool) $article->is_editor_pick,
+                'is_featured' => (bool) $article->is_featured,
+                'is_editor_pick' => (bool) $article->is_editor_pick,
             ];
+
         })->toArray();
     }
 }

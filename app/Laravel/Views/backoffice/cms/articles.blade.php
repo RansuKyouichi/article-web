@@ -1,3 +1,4 @@
+
 @extends('backoffice._layouts.main')
 
 @section('contents')
@@ -7,16 +8,13 @@
     <div class="mb-4">
         <h1 class="h3 mb-1">Article Management</h1>
         <p class="text-muted mb-0">
-            Manage articles submitted by Portal users.
+            Manage and moderate articles submitted by Portal users.
         </p>
     </div>
 
     <div class="card shadow-sm mb-4">
         <div class="card-body">
-
-            <form method="GET"
-                  action="{{ route('backoffice.cms.articles') }}"
-                  class="row g-3">
+            <form method="GET" action="{{ route('backoffice.cms.articles') }}" class="row g-3">
 
                 <div class="col-md-6">
                     <label for="search" class="form-label">
@@ -36,10 +34,7 @@
                         Publication Status
                     </label>
 
-                    <select name="status"
-                            id="status"
-                            class="form-select">
-
+                    <select name="status" id="status" class="form-select">
                         <option value="">All Articles</option>
 
                         <option value="active"
@@ -51,7 +46,6 @@
                             {{ request('status') === 'inactive' ? 'selected' : '' }}>
                             Inactive
                         </option>
-
                     </select>
                 </div>
 
@@ -68,22 +62,18 @@
                     </a>
 
                 </div>
-
             </form>
 
         </div>
     </div>
 
     <div class="card shadow-sm">
-
         <div class="card-header bg-white d-flex justify-content-between align-items-center">
-
             <h5 class="mb-0">Articles</h5>
 
             <span class="badge bg-secondary">
                 {{ $articles->total() }} Total
             </span>
-
         </div>
 
         <div class="card-body p-0">
@@ -111,7 +101,6 @@
                             <tr>
 
                                 <td>
-
                                     @if($article->directory && $article->filename)
 
                                         <img
@@ -121,18 +110,15 @@
                                             style="width: 60px; height: 60px; object-fit: cover;">
 
                                     @else
-
                                         <div class="bg-light rounded d-flex align-items-center justify-content-center"
                                              style="width: 60px; height: 60px;">
                                             <i class="bi bi-image text-muted"></i>
                                         </div>
 
                                     @endif
-
                                 </td>
 
                                 <td style="min-width: 220px;">
-
                                     <div class="fw-semibold">
                                         {{ $article->name }}
                                     </div>
@@ -141,11 +127,9 @@
                                         Created:
                                         {{ $article->created_at?->format('M d, Y') }}
                                     </small>
-
                                 </td>
 
                                 <td>
-
                                     @if($article->user)
 
                                         {{ $article->user->first_name }}
@@ -158,7 +142,6 @@
                                         </span>
 
                                     @endif
-
                                 </td>
 
                                 <td class="text-center">
@@ -181,128 +164,95 @@
 
                                 <td class="text-center">
 
-                                    @if($article->is_featured)
+                                    <form method="POST" action="{{ route('backoffice.cms.articles.toggle-featured', $article->id) }}">
+                                        @csrf
 
-                                        <span class="badge bg-warning text-dark">
-                                            Featured
-                                        </span>
+                                        <div class="form-check form-switch d-inline-flex align-items-center gap-2">
 
-                                    @else
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="featured-{{ $article->id }}"
+                                                {{ $article->is_featured ? 'checked' : '' }}
+                                                onchange="this.form.submit()">
 
-                                        <span class="badge bg-light text-dark">
-                                            No
-                                        </span>
-
-                                    @endif
-
+                                            <label class="form-check-label small" for="featured-{{ $article->id }}">
+                                                {{ $article->is_featured ? 'Selected' : 'Not selected' }}
+                                            </label>
+                                        </div>
+                                    </form>
                                 </td>
 
                                 <td class="text-center">
+                                    <form method="POST" action="{{ route('backoffice.cms.articles.toggle-editor-pick', $article->id) }}">
+                                        @csrf
 
-                                    @if($article->is_editor_pick)
+                                        <div class="form-check form-switch d-inline-flex align-items-center gap-2">
 
-                                        <span class="badge bg-info text-dark">
-                                            Selected
-                                        </span>
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="editor-pick-{{ $article->id }}"
+                                                {{ $article->is_editor_pick ? 'checked' : '' }}
+                                                onchange="this.form.submit()">
 
-                                    @else
-
-                                        <span class="badge bg-light text-dark">
-                                            No
-                                        </span>
-
-                                    @endif
-
+                                            <label class="form-check-label small" for="editor-pick-{{ $article->id }}">
+                                                {{ $article->is_editor_pick ? 'Selected' : 'Not selected' }}
+                                            </label>
+                                        </div>
+                                    </form>
                                 </td>
 
-                                <td style="min-width: 230px;">
+                                <td class="text-center">
+                                    <form method="POST" action="{{ route('backoffice.cms.articles.toggle-active', $article->id) }}">
+                                        @csrf
 
-                                    <div class="d-flex flex-column gap-2">
-
-                                        <form method="POST"
-                                              action="{{ route('backoffice.cms.articles.toggle-active', $article->id) }}">
-
-                                            @csrf
-
+                                        @if($article->is_active)
                                             <button type="submit"
-                                                    class="btn btn-sm {{ $article->is_active ? 'btn-outline-secondary' : 'btn-outline-success' }} w-100">
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Are you sure you want to deactivate this article?')">
 
-                                                {{ $article->is_active ? 'Deactivate' : 'Activate' }}
-
+                                                <i class="bi bi-eye-slash me-1"></i>
+                                                Deactivate
                                             </button>
 
-                                        </form>
-
-                                        <form method="POST"
-                                              action="{{ route('backoffice.cms.articles.toggle-featured', $article->id) }}">
-
-                                            @csrf
+                                        @else
 
                                             <button type="submit"
-                                                    class="btn btn-sm {{ $article->is_featured ? 'btn-warning' : 'btn-outline-warning' }} w-100">
-
-                                                {{ $article->is_featured ? 'Remove Featured' : 'Mark Featured' }}
-
+                                                    class="btn btn-sm btn-outline-success"
+                                                    onclick="return confirm('Are you sure you want to activate this article?')">
+                                                <i class="bi bi-eye me-1"></i>
+                                                Activate
                                             </button>
-
-                                        </form>
-
-                                        <form method="POST"
-                                              action="{{ route('backoffice.cms.articles.toggle-editor-pick', $article->id) }}">
-
-                                            @csrf
-
-                                            <button type="submit"
-                                                    class="btn btn-sm {{ $article->is_editor_pick ? 'btn-info' : 'btn-outline-info' }} w-100">
-
-                                                {{ $article->is_editor_pick ? 'Remove Editor\'s Choice' : 'Mark Editor\'s Choice' }}
-
-                                            </button>
-
-                                        </form>
-
-                                    </div>
-
+                                        @endif
+                                    </form>
                                 </td>
-
                             </tr>
-
                         @empty
-
                             <tr>
                                 <td colspan="7" class="text-center py-5">
-
                                     <i class="bi bi-newspaper fs-1 text-muted"></i>
-
                                     <p class="text-muted mt-2 mb-0">
                                         No articles found.
                                     </p>
-
                                 </td>
                             </tr>
-
                         @endforelse
 
                     </tbody>
-
                 </table>
-
             </div>
-
         </div>
 
         @if($articles->hasPages())
-
             <div class="card-footer bg-white">
-
                 {{ $articles->links() }}
-
             </div>
 
         @endif
-
     </div>
-
 </div>
 
 @endsection

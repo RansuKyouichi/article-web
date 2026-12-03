@@ -44,31 +44,24 @@
 
             </div>
 
-
             <div class="col-lg-6">
-                @if(isset($articles[0]))
-                    <div class="hero-image-wrapper">
-                        <img
-                            src="{{ $articles[0]['image'] }}"
-                            alt="Featured article"
-                            class="img-fluid hero-image"
-                        >
-
-                        <div class="hero-image-caption">
-                            <span>
-                                {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
-                            </span>
-
-                            <h5>
-                                {{ $articles[0]['title'] }}
-                            </h5>
+                @if(isset($editor_choice_articles[0]))
+                    <a href="{{ route('web.article', ['id' => $editor_choice_articles[0]['id']]) }}" class="hero-image-link">
+                        <div class="hero-image-wrapper">
+                            <img src="{{ $editor_choice_articles[0]['image'] }}" alt="{{ $editor_choice_articles[0]['title'] }}" class="img-fluid hero-image">
+                            <div class="hero-image-caption">
+                                <span>EDITOR'S CHOICE</span>
+                                <h5>{{ $editor_choice_articles[0]['title'] }}</h5>
+                                <span class="hero-read-more">Read Article <i class="bi bi-arrow-up-right"></i></span>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 @else
-                    <div class="hero-image-wrapper d-flex align-items-center justify-content-center bg-light">
+                    <div class="hero-image-wrapper hero-empty-state">
                         <div class="text-center p-4">
-                            <h4>No Articles Yet</h4>
-                            <p class="mb-0">Check back soon for our latest stories.</p>
+                            <span class="empty-state-icon"><i class="bi bi-bookmark-star"></i></span>
+                            <h4>Editor's Choice</h4>
+                            <p>Our editors are preparing their selected stories. Check back soon!</p>
                         </div>
                     </div>
                 @endif
@@ -78,68 +71,85 @@
     </div>
 </section>
 
-@if(isset($articles[0]))
-    <section class="featured-section section-padding">
-
-        <div class="container">
-
-            <div class="section-header mb-4">
-                <div>
-                    <span class="section-label">
-                        {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
-                    </span>
-                    <h2 class="editorial-heading section-title mt-2">
-                        {!! ($home_settings['featured']['title'] ?? '') ?: $default['featured']['title'] !!}
-                    </h2>
-                </div>
+<section class="featured-section section-padding">
+    <div class="container">
+        <div class="section-header mb-4">
+            <div>
+                <span class="section-label">
+                    {!! ($home_settings['featured']['label'] ?? '') ?: $default['featured']['label'] !!}
+                </span>
+                <h2 class="editorial-heading section-title mt-2">
+                    {!! ($home_settings['featured']['title'] ?? '') ?: $default['featured']['title'] !!}
+                </h2>
             </div>
-
-            <div class="featured-card">
-                <div class="row g-0 align-items-center">
-
-                    <div class="col-lg-6">
-                        <img
-                            src="{{ $articles[0]['image'] }}"
-                            alt="{{ $articles[0]['title'] }}"
-                            class="featured-card-image"
-                        >
-                    </div>
-
-                    <div class="col-lg-6">
-                        <div class="featured-card-content">
-
-                            <span class="article-category">
-                                {{ $articles[0]['category'] }}
-                            </span>
-
-                            <h3 class="editorial-heading featured-title mt-3">
-                                {{ $articles[0]['title'] }}
-                            </h3>
-
-                            <p class="article-excerpt mt-3">
-                                {{ $articles[0]['excerpt'] }}
-                            </p>
-
-                            <div class="article-meta mt-4">
-                                By {{ $articles[0]['author'] }}
-                                <span class="mx-2">·</span>
-                                {{ $articles[0]['date'] }}
-                            </div>
-
-                            <a href="{{ route('web.article', ['id' => $articles[0]['id']]) }}"
-                            class="read-more-link mt-4 d-inline-block">
-                                Read Full Story &rarr;
-                            </a>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
         </div>
-    </section>
-@endif
+
+        @if(count($featured_articles) > 0)
+            <div id="featuredCarousel" class="carousel slide featured-carousel" data-bs-ride="carousel" data-bs-interval="5000" data-bs-touch="true">
+                @if(count($featured_articles) > 1)
+                    <div class="carousel-indicators">
+                        @foreach($featured_articles as $index => $article)
+                            <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="{{ $index }}" class="{{ $index === 0 ? 'active' : '' }}" {{ $index === 0 ? 'aria-current=true' : '' }} aria-label="Slide {{ $index + 1 }}"></button>
+                        @endforeach
+                    </div>
+                @endif
+
+                <div class="carousel-inner">
+                    @foreach($featured_articles as $index => $article)
+                        <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                            <div class="featured-card">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-lg-6">
+                                        <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" class="featured-card-image">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="featured-card-content">
+                                            <span class="article-category">{{ $article['category'] }}</span>
+                                            <h3 class="editorial-heading featured-title mt-3">{{ $article['title'] }}</h3>
+                                            <p class="article-excerpt mt-3">{{ $article['excerpt'] }}</p>
+                                            <div class="article-meta mt-4">
+                                                By {{ $article['author'] }}
+                                                <span class="mx-2">·</span>
+                                                {{ $article['date'] }}
+                                            </div>
+                                            <a href="{{ route('web.article', ['id' => $article['id']]) }}" class="read-more-link mt-4 d-inline-block">
+                                                Read Full Story <i class="bi bi-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                @if(count($featured_articles) > 1)
+                    <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                @endif
+            </div>
+        @else
+            <div class="featured-empty-state">
+                <div class="featured-empty-content">
+                    <span class="empty-state-icon"><i class="bi bi-stars"></i></span>
+                    <span class="section-label">COMING SOON</span>
+                    <h3 class="editorial-heading mt-3">Stories Worth Highlighting</h3>
+                    <p>We haven't selected any featured articles yet. In the meantime, explore our latest stories and discover something interesting to read.</p>
+                    <a href="{{ route('web.articles') }}" class="btn btn-dark mt-3">
+                        Explore Articles <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        @endif
+    </div>
+</section>
+
 
 <section class="latest-section section-padding">
     <div class="container">
@@ -170,7 +180,7 @@
 
         <div class="row g-4">
 
-            @forelse(array_slice($articles, 0, 3) as $article) 
+            @forelse(array_slice($articles, 0, 6) as $article) 
 
                 <div class="col-md-6 col-lg-4">
 
@@ -280,6 +290,11 @@
         object-position: center;
     }
 
+    .hero-image-link {
+        display: block;
+        text-decoration: none;  
+    }
+
     .hero-image-caption {
         position: absolute !important;
         left: 0;
@@ -291,21 +306,123 @@
         background: linear-gradient(
             to bottom,
             transparent,
-            rgba(0, 0, 0, 0.85)
+            rgba(0, 0, 0, 0.9)
         );
     }
 
+    .hero-image-caption span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+    }
+
     .hero-image-caption h5 {
-        color: #FFFFFF;
-        margin-bottom: 0;
+        font-size: 1.4rem;
+        line-height: 1.4;
+    }
+
+    .hero-read-more {
+        margin-top: 12px;
+        color: #fff;
+    }
+
+    .hero-read-more {
+        margin-top: 12px;
+        color: #fff;
+    }
+
+    .hero-empty-state {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f4f1eb, #e8e2d8);
+        color: var(--primary-color);
+        padding: 30px;
+    }
+
+    .hero-empty-state h4 {
+        font-family: Georgia, serif;
+        font-size: 1.6rem;
+        margin: 18px 0 10px;
+    }
+
+    .hero-empty-state p {
+        max-width: 320px;
+        margin: 0 auto;
+        color: var(--muted-color);
+        line-height: 1.7;
+    }
+
+    .empty-state-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--accent-color);
+        font-size: 1.6rem;
+    }
+
+    .featured-empty-state {
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 55px 25px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f8f7f4, #eeeae2);
+    }
+
+    .hero-section{
+        margin-bottom: 60px;
+    }
+
+    .featured-section {
+        background-color: #fff;
+    }
+
+    .featured-empty-content {
+        max-width: 550px;
+    }
+
+    .featured-empty-content .section-label {
+        display: block;
+        margin-top: 20px;
+    }
+
+    .featured-empty-content h3 {
+        color: var(--primary-color);
+        font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+
+    .featured-empty-content p {
+        margin: 15px auto 0;
+        max-width: 480px;
+        color: var(--muted-color);
+        line-height: 1.8;
+    }
+
+    .featured-carousel .carousel-indicators {
+        bottom: 12px;
+    }
+
+    .featured-carousel .carousel-control-prev,
+    .featured-carousel .carousel-control-next {
+        width: 8%;
     }
 
     .featured-card {
-    width: 100%;
-    overflow: hidden;
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+        width: 100%;
+        overflow: hidden;
+        background-color: #FFFFFF;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
     }
 
     .featured-card .row {
@@ -504,6 +621,11 @@
         color: var(--accent-color);
     }
 
+    .newsletter-section{
+        background-color: #fff;
+        padding: 90px 0;
+    }
+
     @media (max-width: 768px) {
         .hero-image-wrapper {
             height: 350px;
@@ -524,6 +646,15 @@
         .featured-card-content {
             min-height: auto;
             padding: 30px 25px;
+        }
+
+        .hero-empty-state {
+            height: 300px;
+        }
+
+        .featured-empty-state {
+            min-height: 300px;
+            padding: 40px 20px;
         }
 
     }

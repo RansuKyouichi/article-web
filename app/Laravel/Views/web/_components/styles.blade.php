@@ -43,7 +43,7 @@
         text-transform: uppercase;
     }
     .site-navbar {
-        background-color: var(--background-color);
+        background-color: #fff;
         border-bottom: 1px solid var(--border-color);
         padding: 18px 0;
         z-index: 1030;
