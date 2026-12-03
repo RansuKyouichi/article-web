@@ -13,7 +13,7 @@
 
     @include('web._components.topbar')
 
-    <main class="flex-grow-1 my-5">
+    <main class="flex-grow-1 mt-5">
         @yield('content')
     </main>
 

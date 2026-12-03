@@ -3,13 +3,10 @@
 namespace App\Laravel\Controllers\Api\Admin\CMS;
 
 use App\Laravel\Controllers\Api\Controller;
-
 use App\Laravel\Models\CMS;
 use App\Laravel\Requests\Api\CMSRequest;
 use App\Laravel\Requests\PageRequest;
-
 use App\Laravel\Traits\ResponseGenerator;
-
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -34,7 +31,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
@@ -42,8 +38,7 @@ class HomeController extends Controller
 
         $per_page = min(max((int) $request->input('per_page', 10), 1), 100);
 
-        $cms = $auth->cms()
-            ->where('code', 'home')
+        $cms = CMS::where('code', 'home')
             ->orderBy('updated_at', 'DESC')
             ->paginate($per_page);
 
@@ -57,7 +52,6 @@ class HomeController extends Controller
         );
 
         $this->response['data'] = $cms->items();
-
         $this->response_code = 200;
 
         callback:
@@ -75,14 +69,12 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
         }
 
-        $existing = $auth->cms()
-            ->withTrashed()
+        $existing = CMS::withTrashed()
             ->where('code', 'home')
             ->first();
 
@@ -90,7 +82,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "HOME_CMS_ALREADY_EXISTS";
             $this->response['msg'] = "Home CMS already exists. Restore the deleted record if necessary.";
-
             $this->response_code = 409;
 
             goto callback;
@@ -99,7 +90,6 @@ class HomeController extends Controller
         DB::beginTransaction();
 
         try {
-
             $cms = new CMS;
 
             $cms->admin_id = $auth->id;
@@ -114,13 +104,10 @@ class HomeController extends Controller
             $this->response['status'] = TRUE;
             $this->response['status_code'] = "HOME_CMS_CREATED";
             $this->response['msg'] = "Home CMS was successfully created.";
-
             $this->response['data'] = $cms;
-
             $this->response_code = 201;
 
         } catch (\Throwable $e) {
-
             DB::rollBack();
 
             Log::error("HOME_CMS_CREATE_ERROR: " . $e->getMessage());
@@ -128,7 +115,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "SERVER_ERROR";
             $this->response['msg'] = "An unexpected server error occurred.";
-
             $this->response_code = 500;
         }
 
@@ -147,21 +133,17 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
         }
 
-        $cms = $auth->cms()
-            ->where('code', 'home')
-            ->find($id);
+        $cms = CMS::where('code', 'home')->find($id);
 
         if (!$cms) {
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "HOME_CMS_NOT_FOUND";
             $this->response['msg'] = "Home CMS not found.";
-
             $this->response_code = 404;
 
             goto callback;
@@ -170,9 +152,7 @@ class HomeController extends Controller
         $this->response['status'] = TRUE;
         $this->response['status_code'] = "HOME_CMS_DETAIL";
         $this->response['msg'] = "Home CMS details.";
-
         $this->response['data'] = $cms;
-
         $this->response_code = 200;
 
         callback:
@@ -190,21 +170,17 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
         }
 
-        $cms = $auth->cms()
-            ->where('code', 'home')
-            ->find($id);
+        $cms = CMS::where('code', 'home')->find($id);
 
         if (!$cms) {
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "HOME_CMS_NOT_FOUND";
             $this->response['msg'] = "Home CMS not found.";
-
             $this->response_code = 404;
 
             goto callback;
@@ -213,7 +189,6 @@ class HomeController extends Controller
         DB::beginTransaction();
 
         try {
-
             if ($request->has('content')) {
                 $cms->content = $request->input('content');
             }
@@ -225,13 +200,10 @@ class HomeController extends Controller
             $this->response['status'] = TRUE;
             $this->response['status_code'] = "HOME_CMS_UPDATED";
             $this->response['msg'] = "Home CMS was successfully updated.";
-
             $this->response['data'] = $cms;
-
             $this->response_code = 200;
 
         } catch (\Throwable $e) {
-
             DB::rollBack();
 
             Log::error("HOME_CMS_UPDATE_ERROR: " . $e->getMessage());
@@ -239,7 +211,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "SERVER_ERROR";
             $this->response['msg'] = "An unexpected server error occurred.";
-
             $this->response_code = 500;
         }
 
@@ -258,21 +229,17 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
         }
 
-        $cms = $auth->cms()
-            ->where('code', 'home')
-            ->find($id);
+        $cms = CMS::where('code', 'home')->find($id);
 
         if (!$cms) {
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "HOME_CMS_NOT_FOUND";
             $this->response['msg'] = "Home CMS not found.";
-
             $this->response_code = 404;
 
             goto callback;
@@ -281,7 +248,6 @@ class HomeController extends Controller
         DB::beginTransaction();
 
         try {
-
             $cms->delete();
 
             DB::commit();
@@ -289,11 +255,9 @@ class HomeController extends Controller
             $this->response['status'] = TRUE;
             $this->response['status_code'] = "HOME_CMS_DELETED";
             $this->response['msg'] = "Home CMS was successfully deleted.";
-
             $this->response_code = 200;
 
         } catch (\Throwable $e) {
-
             DB::rollBack();
 
             Log::error("HOME_CMS_DELETE_ERROR: " . $e->getMessage());
@@ -301,7 +265,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "SERVER_ERROR";
             $this->response['msg'] = "An unexpected server error occurred.";
-
             $this->response_code = 500;
         }
 
@@ -320,7 +283,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
@@ -328,8 +290,7 @@ class HomeController extends Controller
 
         $per_page = min(max((int) $request->input('per_page', 10), 1), 100);
 
-        $cms = $auth->cms()
-            ->onlyTrashed()
+        $cms = CMS::onlyTrashed()
             ->where('code', 'home')
             ->orderBy('deleted_at', 'DESC')
             ->paginate($per_page);
@@ -344,7 +305,6 @@ class HomeController extends Controller
         );
 
         $this->response['data'] = $cms->items();
-
         $this->response_code = 200;
 
         callback:
@@ -362,14 +322,12 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "UNAUTHORIZED";
             $this->response['msg'] = "Invalid/Expired token.";
-
             $this->response_code = 401;
 
             goto callback;
         }
 
-        $cms = $auth->cms()
-            ->withTrashed()
+        $cms = CMS::withTrashed()
             ->where('code', 'home')
             ->find($id);
 
@@ -377,7 +335,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "DELETED_HOME_CMS_NOT_FOUND";
             $this->response['msg'] = "Deleted Home CMS not found.";
-
             $this->response_code = 404;
 
             goto callback;
@@ -386,7 +343,6 @@ class HomeController extends Controller
         DB::beginTransaction();
 
         try {
-
             $cms->restore();
 
             DB::commit();
@@ -394,13 +350,10 @@ class HomeController extends Controller
             $this->response['status'] = TRUE;
             $this->response['status_code'] = "HOME_CMS_RESTORED";
             $this->response['msg'] = "Home CMS was successfully restored.";
-
             $this->response['data'] = $cms;
-
             $this->response_code = 200;
 
         } catch (\Throwable $e) {
-
             DB::rollBack();
 
             Log::error("HOME_CMS_RESTORE_ERROR: " . $e->getMessage());
@@ -408,7 +361,6 @@ class HomeController extends Controller
             $this->response['status'] = FALSE;
             $this->response['status_code'] = "SERVER_ERROR";
             $this->response['msg'] = "An unexpected server error occurred.";
-
             $this->response_code = 500;
         }
 
