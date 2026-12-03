@@ -22,6 +22,8 @@ Route::group(['as' => "api.",
         include_once app_path('Laravel/Routes/Api/Admin.php');
 
         include_once app_path('Laravel/Routes/Api/Users.php');
+
+        include_once app_path('Laravel/Routes/Api/CMS.php');
     });
 
     Route::group(['middleware' => "api.auth"],function(){
