@@ -9,4 +9,6 @@ Route::group([
 
     include_once app_path('Laravel/Routes/Api/CMS/Home.php');
 
+    include_once app_path('Laravel/Routes/Api/CMS/About.php');
+
 });

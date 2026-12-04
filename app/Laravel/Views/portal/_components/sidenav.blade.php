@@ -49,22 +49,7 @@
             </div>
 
             <div class="sidebar-group">
-                <p class="sidebar-label">CONTENT MANAGEMENT</p>
-
-                <a href="{{ route('portal.cms.home') }}" class="sidebar-link {{ request()->routeIs('portal.cms.home') ? 'active' : '' }}">
-                    <i class="bi bi-house"></i>
-                    <span>Home Page</span>
-                </a>
-
-                <a href="{{ route('portal.cms.about') }}" class="sidebar-link {{ request()->routeIs('portal.cms.about') ? 'active' : '' }}">
-                    <i class="bi bi-file-earmark-text"></i>
-                    <span>About Page</span>
-                </a>
-
-                <a href="{{ route('portal.cms.contact') }}" class="sidebar-link {{ request()->routeIs('portal.cms.contact') ? 'active' : '' }}">
-                    <i class="bi bi-envelope"></i>
-                    <span>Contact Page</span>
-                </a>
+                <p class="sidebar-label">ARTICLE MANAGEMENT</p>
 
                 <a href="{{ route('portal.cms.articles') }}" class="sidebar-link {{ request()->routeIs('portal.cms.articles') ? 'active' : '' }}">
                     <i class="bi bi-newspaper"></i>
