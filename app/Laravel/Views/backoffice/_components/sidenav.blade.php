@@ -46,6 +46,11 @@
                     <i class="bi bi-grid-1x2"></i>
                     <span>Dashboard</span>
                 </a>
+
+                <a href="{{ route('backoffice.contact-inbox.index') }}" class="sidebar-link {{ request()->routeIs('backoffice.contact-inbox.*') ? 'active' : '' }}">
+                    <i class="bi bi-inbox"></i>
+                    <span>Contact Inbox</span>
+                </a>
             </div>
 
             <div class="sidebar-group">

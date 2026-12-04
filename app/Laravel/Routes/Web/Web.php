@@ -24,3 +24,8 @@
         'as' => 'contact',
         'uses' => 'MainController@contact'
     ]);
+
+    Route::post('contact', [
+        'as' => 'contact.submit',
+        'uses' => 'MainController@submit_contact'
+    ]);
