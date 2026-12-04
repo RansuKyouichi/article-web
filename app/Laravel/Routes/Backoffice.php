@@ -38,6 +38,7 @@ Route::group([
 
         include_once app_path('Laravel/Routes/Backoffice/CMS.php');
 
+        include_once app_path('Laravel/Routes/Backoffice/ContactInbox.php');
 
         Route::post('logout', [
             'as' => 'logout',

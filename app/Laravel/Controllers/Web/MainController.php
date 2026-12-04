@@ -7,6 +7,9 @@ use App\Laravel\Models\Article;
 use Illuminate\Support\Str;
 use App\Laravel\Models\CMS;
 
+use App\Laravel\Models\ContactMessage;
+use App\Laravel\Requests\Web\ContactRequest;
+
 class MainController extends Controller{
     public function __construct()
     {
@@ -216,4 +219,19 @@ class MainController extends Controller{
 
         })->toArray();
     }
+
+    public function submit_contact(ContactRequest $request)
+    {
+        ContactMessage::create([
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'subject' => $request->input('subject'),
+            'message' => $request->input('message'),
+        ]);
+
+        return redirect()
+            ->route('web.contact')
+            ->with('contact_success', 'Your message has been sent successfully. Thank you for contacting us!');
+    }
+
 }

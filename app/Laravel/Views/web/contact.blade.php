@@ -66,7 +66,24 @@
                         <h2 class="mt-2">Get in Touch</h2>
                         <p class="contact-form-description">Fill out the form below and tell us what's on your mind</p>
 
-                        <form id="contactForm" class="contact-form">
+                        <form id="contactForm" class="contact-form" method="POST" action="{{ route('web.contact.submit') }}">
+                            @csrf
+
+                            @if(session('contact_success'))
+                                <div class="alert alert-success">
+                                    {{ session('contact_success') }}
+                                </div>
+                            @endif
+
+                            @if($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul class="mb-0">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="contactName" class="form-label">Full Name</label>
@@ -75,9 +92,8 @@
                                         class="form-control"
                                         id="contactName"
                                         name="name"
-                                        placeholder="Enter your name"
-                                        required
-                                    >
+                                        value="{{ old('name') }}"
+                                        placeholder="Enter your name">
                                 </div>
 
                                 <div class="col-md-6">
@@ -87,9 +103,8 @@
                                         class="form-control"
                                         id="contactEmail"
                                         name="email"
-                                        placeholder="Enter your email"
-                                        required
-                                    >
+                                        value="{{ old('email') }}"
+                                        placeholder="Enter your email">
                                 </div>
 
                                 <div class="col-12">
@@ -99,9 +114,8 @@
                                         class="form-control"
                                         id="contactSubject"
                                         name="subject"
-                                        placeholder="What is this about?"
-                                        required
-                                    >
+                                        value="{{ old('subject') }}"
+                                        placeholder="What is this about?">
                                 </div>
 
                                 <div class="col-12">
@@ -112,9 +126,7 @@
                                         id="contactMessage"
                                         name="message"
                                         placeholder="Write your message here..."
-                                        required
-                                    >
-                                    </textarea>
+                                    >{{ old('message') }}</textarea>
                                 </div>
 
                                 <div class="col-12">
@@ -123,11 +135,11 @@
 
                             </div>
 
-                            <div id="formNotice"
+                            {{-- <div id="formNotice"
                                  class="contact-notice"
                                  role="status"
                                  aria-live="polite">
-                            </div>
+                            </div> --}}
 
                         </form>
                     </div>
