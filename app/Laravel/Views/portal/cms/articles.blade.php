@@ -214,10 +214,11 @@
                                 <div class="col-md-3">
                                     <form
                                         method="POST"
-                                        action=""
-                                        onsubmit="return confirm('Restore this article?')"
+                                        action="{{ route('portal.cms.articles.restore', $article->id) }}"
+                                        onsubmit="return confirm('Are you sure you want to restore this article?')"
                                     >
                                         @csrf
+
                                         <button type="submit" class="btn btn-sm btn-success">
                                             Restore
                                         </button>

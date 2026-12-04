@@ -20,8 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 \App\Laravel\Middlewares\TrimStrings::class,
                 \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
                 \App\Laravel\Middlewares\TransformInput::class,
-                \Illuminate\Session\Middleware\StartSession::class,
-                \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+                // \Illuminate\Session\Middleware\StartSession::class,
+                // \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             ]
         );
 
@@ -29,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Laravel\Middlewares\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
         ]);
 
         $middleware->group('api', [

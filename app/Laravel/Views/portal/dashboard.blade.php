@@ -75,64 +75,6 @@
         <div class="col-md-6 col-xl-4">
             <div class="dashboard-card">
                 <div class="dashboard-card-icon">
-                    <i class="bi bi-house-door"></i>
-                </div>
-
-                <h5>Home Page</h5>
-
-                <p>
-                    Access the homepage section of your content
-                    management system.
-                </p>
-
-                <a href="{{ route('portal.cms.home') }}">
-                    Manage homepage
-                    <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">
-                    <i class="bi bi-file-earmark-text"></i>
-                </div>
-
-                <h5>About Page</h5>
-
-                <p>
-                    Access the About section of your website.
-                </p>
-
-                <a href="{{ route('portal.cms.about') }}">
-                    Manage about page
-                    <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">
-                    <i class="bi bi-envelope"></i>
-                </div>
-
-                <h5>Contact Page</h5>
-
-                <p>
-                    Access and manage your website's contact section.
-                </p>
-
-                <a href="{{ route('portal.cms.contact') }}">
-                    Manage contact page
-                    <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-4">
-            <div class="dashboard-card">
-                <div class="dashboard-card-icon">
                     <i class="bi bi-newspaper"></i>
                 </div>
 
