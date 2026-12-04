@@ -3,29 +3,16 @@
 namespace App\Laravel\Controllers\Backoffice\CMS;
 
 use App\Laravel\Controllers\Backoffice\Controller;
-
-use App\Laravel\Models\Admin;
-
-use App\Laravel\Requests\PageRequest;
-use Illuminate\Http\Request;
-
 use App\Laravel\Models\CMS;
+use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Backoffice\CMSRequest;
+use Illuminate\Support\Facades\DB;
 
-use DB;
-
-class AboutController extends Controller{
-
-    public function __construct()
-    {
-
-    }
-
+class AboutController extends Controller
+{
     public function index(PageRequest $request)
     {
         $this->data['page_title'] = 'CMS About | AMS Admin Portal';
-
-        $admin = auth('admin')->user();
 
         $default = [
             'hero' => [
@@ -76,17 +63,13 @@ class AboutController extends Controller{
             ],
         ];
 
+        $page = CMS::where('code', 'about')->first();
 
-        $page = $admin->cms()->firstOrNew([
-            'code' => 'about',
-        ]);
-
-        $savedContent = $page->content
+        $savedContent = $page && $page->content
             ? json_decode($page->content, true)
             : [];
 
         $this->data['page'] = $page;
-
         $this->data['settings'] = array_replace_recursive(
             $default,
             is_array($savedContent) ? $savedContent : []
@@ -102,29 +85,36 @@ class AboutController extends Controller{
         try {
             $admin = auth('admin')->user();
 
-            $cms = $admin->cms()->firstOrNew([
+            $cms = CMS::firstOrNew([
                 'code' => 'about',
             ]);
 
-            $cms->title = 'About Page';
+            if (!$cms->exists) {
+                $cms->admin_id = $admin->id;
+                $cms->title = 'About Page';
+            }
+
             $cms->content = $request->input('content');
             $cms->save();
 
             DB::commit();
 
-            session()->flash('notification-status', 'success');
-            session()->flash('notification-msg', 'Successfully saved CMS content.');
+            return redirect()
+                ->back()
+                ->with('notification-status', 'success')
+                ->with('notification-msg', 'Successfully saved About CMS content.');
 
-            return redirect()->back();
+        } catch (\Throwable $e) {
+            DB::rollBack();
 
-        } catch (\Exception $e) {
-            DB::rollback();
+            \Illuminate\Support\Facades\Log::error('ABOUT_CMS_BACKOFFICE_SAVE_ERROR', [
+                'message' => $e->getMessage(),
+            ]);
 
-            session()->flash('notification-status', 'failed');
-            session()->flash('notification-msg', 'Server failed. Please try again later.');
-
-            return redirect()->back();
+            return redirect()
+                ->back()
+                ->with('notification-status', 'failed')
+                ->with('notification-msg', 'Unable to save About CMS content. Please try again.');
         }
     }
-
 }

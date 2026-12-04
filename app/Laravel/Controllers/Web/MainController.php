@@ -125,17 +125,17 @@ class MainController extends Controller{
             ],
         ];
 
-        $this->data['default'] = $default;
+        $cms = CMS::where('code', 'about')->first();
 
-        $user = auth('web')->user();
-
-        $cms_about = $user
-            ? $user->cms()->where('code', 'about')->first()
-            : null;
-
-        $this->data['about_settings'] = $cms_about && $cms_about->content
-            ? json_decode($cms_about->content, true)
+        $savedContent = $cms && $cms->content
+            ? json_decode($cms->content, true)
             : [];
+
+        $this->data['default'] = $default;
+        $this->data['about_settings'] = array_replace_recursive(
+            $default,
+            is_array($savedContent) ? $savedContent : []
+        );
 
         return view('web.about', $this->data);
     }

@@ -53,7 +53,7 @@
                         {!! ($about_settings['story']['title'] ?? '') ?: $default['story']['title'] !!}
                     </h2>
 
-                    <div class="class="mt-4"">
+                    <div class="mt-4">
                         <p>
                             {!! ($about_settings['story']['paragraph1'] ?? '') ?: $default['story']['paragraph1'] !!}
                         </p>
@@ -124,7 +124,7 @@
             <h2 class="editorial-heading section-title mt-3">
                 {!! ($about_settings['values']['title'] ?? '') ?: $default['values']['title'] !!}
             </h2>
-            <p {!! ($about_settings['values']['description'] ?? '') ?: $default['values']['description'] !!}</p>
+            <p> {!! ($about_settings['values']['description'] ?? '') ?: $default['values']['description'] !!}</p>
         </div>
 
 
